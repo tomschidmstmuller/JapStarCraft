@@ -1,16 +1,163 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/media/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+1+Code:wght@300;400;700&family=DotGothic16&family=Noto+Sans+JP:wght@300;400;700&family=Reggae+One&family=Sawarabi+Gothic&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+1+Code:wght@300;400;700&family=DotGothic16&family=Noto+Sans+JP:wght@300;400;700&family=Reggae+One&family=Sawarabi+Gothic&display=swap" rel="stylesheet" />
     <title>テラン司令部 — 赤星師団</title>
+    <link rel="stylesheet" href="/css/App.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <main style="position: relative; background: var(--dark)">
+      <nav class="navbar" aria-label="Primary navigation">
+        <div class="nav-logo">テラン<span>.司令</span></div>
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#hero" data-nav="hero"><span class="nav-jp">戦略</span><span class="nav-en">COMMAND</span></a></li>
+          <li><a class="nav-link" href="#quantum" data-nav="quantum"><span class="nav-jp">量子</span><span class="nav-en">REACTOR</span></a></li>
+          <li><a class="nav-link" href="#fleet" data-nav="fleet"><span class="nav-jp">艦隊</span><span class="nav-en">DEPLOY</span></a></li>
+          <li><a class="nav-link" href="#briefing" data-nav="briefing"><span class="nav-jp">情報</span><span class="nav-en">INTEL</span></a></li>
+        </ul>
+        <div class="nav-status">
+          <span class="nav-dot"></span>
+          <span style="font-family: var(--font-hud); font-size: 11px">オンライン</span>
+          <button class="audio-toggle" type="button" style="cursor: pointer; margin-left: 12px; font-size: 11px; opacity: 0.5; font-family: var(--font-hud)">[AUDIO]</button>
+        </div>
+      </nav>
+
+      <section class="hero" id="hero">
+        <div class="hero-canvas"><canvas id="heroCanvas"></canvas></div>
+        <div class="hero-image-overlay"></div>
+        <div class="hero-content">
+          <div class="section-meta">
+            <span class="clearance"><span class="clearance-dot"></span>// CLEARANCE: COMMAND</span>
+            <span class="coords">SECTOR: KOPRULU // GRID: ALPHA-7</span>
+            <span class="timestamp"></span>
+          </div>
+          <div class="title-jp-sub">赤星師団</div>
+          <div class="hero-title-line" data-animated-text="REDSTAR"></div>
+          <div class="hero-sub-line" data-animated-text="DIVISION"></div>
+          <div class="title-tagline">コプルル宙域 · テラン自治領</div>
+          <button class="hero-deploy-btn" type="button">⚡ 艦隊を展開 · DEPLOY</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-row">
+            <div class="stat-item"><span class="stat-label">ユニット数</span><span class="stat-val blue" data-count="147"></span></div>
+            <div class="stat-item"><span class="stat-label">鉱物</span><span class="stat-val gold" data-count="12" data-suffix="K"></span></div>
+            <div class="stat-item"><span class="stat-label">ベスピン</span><span class="stat-val teal" data-count="3" data-suffix="K"></span></div>
+          </div>
+        </div>
+        <div class="hero-sector">コプルル宙域<br />ステータス：稼働中</div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="quantum-core-section" id="quantum">
+        <canvas id="quantumCanvas"></canvas>
+        <div class="quantum-overlay">
+          <div class="section-meta">
+            <span class="clearance"><span class="clearance-dot"></span>// CLEARANCE: REACTOR</span>
+            <span class="coords">NODE: QUANTUM-7 // SIGNAL: STABLE</span>
+            <span class="timestamp"></span>
+          </div>
+          <div class="quantum-status"><span class="quantum-dot"></span>QUANTUM RELAY ACTIVE</div>
+          <h1 class="quantum-title">ORBITAL<br />SYNAPSE</h1>
+          <p class="quantum-desc">Neural warfare infrastructure synchronized across tactical sectors.</p>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="fleet" id="fleet">
+        <div class="fleet-header">
+          <div class="section-meta">
+            <span class="clearance"><span class="clearance-dot"></span>// CLEARANCE: TACTICAL</span>
+            <span class="coords">GRID: DEPLOY-4 // SECTOR: KOPRULU</span>
+            <span class="timestamp"></span>
+          </div>
+          <h2 class="reveal"><span>艦隊</span> DEPLOYMENT GRID</h2>
+          <p class="reveal">コプルル宙域 · 戦闘配備中</p>
+        </div>
+        <div class="fleet-grid">
+          <div class="fleet-tile tile-hero reveal" data-sound="hover"><img src="/media/dropship.jpg" alt="DROPSHIP CLASS" /><div class="fleet-tile-label"><span class="tile-label-jp">降下艦級</span><span class="tile-label-en">DROPSHIP CLASS</span></div></div>
+          <div class="fleet-tile tile-gif reveal" data-sound="hover"><img src="/media/cruiserlocked.gif" alt="WEAPONS LOCKED" /><div class="fleet-tile-label"><span class="tile-label-jp">兵器ロック済</span><span class="tile-label-en">WEAPONS LOCKED</span></div></div>
+          <div class="fleet-tile tile-sm reveal" data-sound="hover"><img src="/media/cruiserwing.jpg" alt="BATTLECRUISER WING" /><div class="fleet-tile-label"><span class="tile-label-jp">巡洋艦翼</span><span class="tile-label-en">BATTLECRUISER WING</span></div></div>
+          <div class="fleet-tile tile-md reveal" data-sound="hover"><img src="/media/fleetcommando.jpg" alt="FLEET COMMAND" /><div class="fleet-tile-label"><span class="tile-label-jp">艦隊司令部</span><span class="tile-label-en">FLEET COMMAND</span></div></div>
+          <div class="fleet-tile tile-md reveal" data-sound="hover"><img src="/media/ghost.jpg" alt="GHOST DIVISION" /><div class="fleet-tile-label"><span class="tile-label-jp">ゴースト師団</span><span class="tile-label-en">GHOST DIVISION</span></div></div>
+          <div class="fleet-tile tile-md reveal" data-sound="hover"><img src="/media/ghostcommando.gif" alt="COMMANDO UNIT" /><div class="fleet-tile-label"><span class="tile-label-jp">特殊部隊</span><span class="tile-label-en">COMMANDO UNIT</span></div></div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="cinematic-section" id="cinematic">
+        <div class="cinematic-grid">
+          <div class="cinematic-header"><div class="title-sc">◈ KORHAL SECTOR ◈ <span>CINEMATIC GRID</span></div><div class="badge-korp">TERRAN DOMINION ARCHIVE // GIF RECON</div></div>
+          <div class="grid-7-starcraft">
+            <div class="gif-card hero" data-sound="hover"><img src="/media/cruiserlocked.gif" alt="HYPERION • FLAGSHIP" /><div class="sc-badge">HYPERION • FLAGSHIP</div></div>
+            <div class="gif-card medium medium1" data-sound="hover"><img src="/media/marine.gif" alt="C-14 IMPALER • MARINE" /><div class="sc-badge">C-14 IMPALER • MARINE</div></div>
+            <div class="gif-card medium medium2" data-sound="hover"><img src="/media/tank.gif" alt="ARCLITE SIEGE MODE" /><div class="sc-badge">ARCLITE SIEGE MODE</div></div>
+            <div class="gif-card small small1" data-sound="hover"><img src="/media/goliath.gif" alt="GOLIATH • WALKER" /><div class="sc-badge">GOLIATH • WALKER</div></div>
+            <div class="gif-card small small2" data-sound="hover"><img src="/media/robocommando.gif" alt="ROBO COMMANDO" /><div class="sc-badge">ROBO COMMANDO</div></div>
+            <div class="gif-card small small3" data-sound="hover"><img src="/media/sovietcommando.gif" alt="SOVIET COMMANDO" /><div class="sc-badge">SOVIET COMMANDO</div></div>
+            <div class="gif-card small small4" data-sound="hover"><img src="/media/ghostcommando.gif" alt="GHOST • CLOAK ACTIVE" /><div class="sc-badge">GHOST • CLOAK ACTIVE</div></div>
+            <div class="gif-card small small5" data-sound="hover"><img src="/media/tycus.gif" alt="TYCUS • HEAVY METAL" /><div class="sc-badge">TYCUS • HEAVY METAL</div></div>
+            <div class="gif-card small small6" data-sound="hover"><img src="/media/ghostgirl.gif" alt="SPECTRE DIVISION" /><div class="sc-badge">SPECTRE DIVISION</div></div>
+            <div class="gif-card small small7" data-sound="hover"><img src="/media/giphy.gif" alt="TACTICAL FEED" /><div class="sc-badge">TACTICAL FEED</div></div>
+          </div>
+          <div class="cinematic-footer"><div class="sub">✧ KOPRULU SECTOR • CINEMATIC FEED ✧</div></div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="briefing" id="briefing">
+        <div class="briefing-panel-wrap">
+          <div class="section-meta">
+            <span class="clearance crimson"><span class="clearance-dot"></span>// CLEARANCE: CLASSIFIED</span>
+            <span class="coords">NODE: NEURAL-2 // ENCRYPTION: AES-256</span>
+            <span class="timestamp"></span>
+          </div>
+          <div class="briefing-panel reveal">
+            <div class="briefing-header"><h2 class="briefing-title">// NEURAL NETWORK · MISSION BRIEFING</h2><span class="briefing-classified">機密 · CLASSIFIED</span></div>
+            <div class="briefing-body">
+              <div class="briefing-grid">
+                <div>
+                  <div class="briefing-badge">// 作戦指令書 · OPERATION ORDER</div>
+                  <div class="briefing-jp-text">テラン自治領艦隊司令部より、<br />赤星師団全隊員に告ぐ。<br /><br />コプルル宙域における<br />異種族勢力の急速な拡大に伴い、<br />本師団は即時展開命令を受理した。<br /><br />バトルクルーザー艦隊は<br />軌道上制圧作戦を開始せよ。<br />ゴースト特殊部隊は<br />敵指揮系統の無力化を実施せよ。<br /><br />任務の成否は、<br />諸君の判断と行動にかかっている。<br />テラン自治領の未来を守れ。</div>
+                  <div class="briefing-en-quote">&ldquo;All units of the Redstar Division: immediate deployment orders received. Orbital bombardment commences now. Ghost operatives — neutralize enemy command. The future of the Dominion rests with you.&rdquo;</div>
+                </div>
+                <div>
+                  <div class="briefing-badge briefing-badge-red">// 作戦パラメータ · PARAMETERS</div>
+                  <div class="briefing-params">
+                    <div class="briefing-param-row"><span class="briefing-param-jp">▶ 宙域：コプルル</span><span class="briefing-param-en">SECTOR: KOPRULU</span></div>
+                    <div class="briefing-param-row"><span class="briefing-param-jp">▶ 脅威レベル：最高</span><span class="briefing-param-en" style="color:#ff6060">THREAT: CRITICAL</span></div>
+                    <div class="briefing-param-row"><span class="briefing-param-jp">▶ 損失数：機密</span><span class="briefing-param-en">CASUALTIES: CLASSIFIED</span></div>
+                    <div class="briefing-param-row"><span class="briefing-param-jp">▶ 目標：制宙権確保</span><span class="briefing-param-en">OBJ: ORBITAL SUPREMACY</span></div>
+                    <div class="briefing-param-row"><span class="briefing-param-jp">▶ 指揮官：レイナー提督</span><span class="briefing-param-en">CMD: ADM. RAYNOR</span></div>
+                    <div class="briefing-param-row"><span class="briefing-param-jp">▶ 状態：稼働中</span><span class="briefing-param-en" style="color:#00e5c8">STATUS: ACTIVE ⬤</span></div>
+                  </div>
+                  <div class="briefing-systems">
+                    <div class="briefing-system-row"><div class="briefing-system-label">パワーコア · POWER CORE</div><div class="briefing-system-bar"><div class="briefing-system-fill" style="width:98%"></div></div></div>
+                    <div class="briefing-system-row"><div class="briefing-system-label">スキャナー · SCANNER</div><div class="briefing-system-bar"><div class="briefing-system-fill" style="width:100%"></div></div></div>
+                    <div class="briefing-system-row"><div class="briefing-system-label">通信 · COMMS</div><div class="briefing-system-bar"><div class="briefing-system-fill" style="width:85%"></div></div></div>
+                  </div>
+                  <button class="briefing-btn" type="button">情報にアクセス · ACCESS FULL INTEL</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+      <div class="matrix-terminal" id="matrixTerminal"></div>
+      <div class="atmo-grid"></div><div class="atmo-data-stream"></div><div class="atmo-fog"></div><div class="atmo-energy-pulse"></div>
+      <div class="global-scanlines"></div><div class="global-vignette"></div>
+      <div class="corner-tl"></div><div class="corner-tr"></div><div class="corner-bl"></div><div class="corner-br"></div>
+    </main>
+    <script type="module" src="/js/main.js"></script>
   </body>
 </html>
